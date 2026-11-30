@@ -828,7 +828,10 @@ button {
   overflow: hidden;
 }
 
-.thumb-bg-1 { background: linear-gradient(135deg, #00296b, #00519e); }
+.thumb-bg-1 {
+  background: linear-gradient(180deg, rgb(0 41 107 / 0.35) 0%, rgb(0 41 107 / 0.1) 45%, rgb(0 41 107 / 0.3) 100%),
+              url('../img/tricolor-ninos-cuatros.webp') center 30% / cover no-repeat;
+}
 .thumb-bg-2 {
   background: linear-gradient(180deg, rgb(0 41 107 / 0.35) 0%, rgb(0 41 107 / 0.1) 45%, rgb(0 41 107 / 0.3) 100%),
               url('../img/proteccion-fotografia.webp') center 35% / cover no-repeat;
@@ -4190,6 +4193,11 @@ picture {
                 url('../img/movil/portadas/hero-bg.webp') center top / cover no-repeat;
   }
 
+  .thumb-bg-1 {
+    background: linear-gradient(180deg, rgb(0 41 107 / 0.35) 0%, rgb(0 41 107 / 0.1) 45%, rgb(0 41 107 / 0.3) 100%),
+                url('../img/movil/tricolor-ninos-cuatros.webp') center 30% / cover no-repeat;
+  }
+
   .thumb-bg-2 {
     background: linear-gradient(180deg, rgb(0 41 107 / 0.35) 0%, rgb(0 41 107 / 0.1) 45%, rgb(0 41 107 / 0.3) 100%),
                 url('../img/movil/proteccion-fotografia.webp') center 35% / cover no-repeat;
@@ -4262,4 +4270,209 @@ picture {
   .footer-platform-link {
     min-height: 40px;
   }
+}
+
+/* ==========================================================================
+   PÁGINA QUIÉNES SOMOS
+   ========================================================================== */
+/* Encabezado sin foto: solo el degradado azul del sitio */
+.page-hero--quienes {
+  background: linear-gradient(135deg, #00296b 0%, #00519e 100%);
+}
+
+/* Tres pilares de trabajo */
+.qs-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.qs-pillar {
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 10px 26px rgb(0 41 107 / 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qs-pillar:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgb(0 41 107 / 0.1);
+}
+
+.qs-pillar h3 {
+  margin: 1.25rem 0 0.6rem;
+  color: var(--dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.qs-pillar p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* Misión y visión */
+.qs-mv {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+.qs-mv-card {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--secondary);
+  border-radius: 22px;
+  box-shadow: 0 14px 32px rgb(0 41 107 / 0.08);
+}
+
+.qs-mv-label {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 1rem;
+  background: var(--secondary-light);
+  border-radius: var(--radius-full);
+  color: var(--dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.qs-mv-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--dark);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.qs-mv-card--vision {
+  background: linear-gradient(135deg, #00296b 0%, #00519e 100%);
+  border-color: transparent;
+  border-top-color: var(--secondary);
+}
+
+.qs-mv-card--vision .qs-mv-label {
+  background: var(--secondary);
+}
+
+.qs-mv-card--vision p {
+  color: #ffffff;
+}
+
+/* Año 2027 de fondo en la tarjeta de visión */
+.qs-mv-year {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -1.5rem;
+  color: rgb(255 255 255 / 0.08);
+  font-size: 7rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .qs-pillars,
+  .qs-mv {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .qs-mv-card {
+    padding: 1.75rem;
+  }
+
+  .qs-mv-card p {
+    font-size: 1.05rem;
+  }
+}
+
+/* Frase de convicción en Quiénes somos: un poco más pequeña por ser un texto largo */
+.participation-title.qs-conviction {
+  max-width: 900px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   GALERÍA "LO IMPORTANTE SUCEDE CUANDO NOS ENCONTRAMOS" (inicio)
+   Una foto grande, dos a su lado y tres en la fila de abajo.
+   ========================================================================== */
+.encuentros-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 210px;
+  gap: 0.875rem;
+  margin-top: 3.5rem;
+}
+
+.encuentros-grid .gallery-item {
+  margin: 0;
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+.encuentros-item--main {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* En celulares táctiles no hay "pasar el mouse": el pie de foto se ve siempre */
+@media (hover: none) {
+  .encuentros-grid .gallery-item::after,
+  .encuentros-grid .gallery-caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .encuentros-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 150px;
+    margin-top: 2.5rem;
+  }
+
+  .encuentros-item--main {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* La última foto ocupa todo el ancho para no quedar sola */
+  .encuentros-grid .gallery-item:last-child {
+    grid-column: span 2;
+  }
+
+  .encuentros-grid .gallery-caption {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .encuentros-grid {
+    grid-auto-rows: 120px;
+    gap: 0.6rem;
+  }
+}
+
+/* Teléfono en Contacto: se puede tocar para llamar desde el celular */
+.contact-card a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.contact-card a:hover {
+  color: var(--primary);
 }
