@@ -42,7 +42,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Videos de YouTube en las galerías (se cargan solo al hacer clic)
   initGalleryVideos();
+
+  // 11. Franja de logos de aliados: solo se mueve cuando está en pantalla
+  initLogoMarquee();
+
+  // 12. Enlaces de correo: en computador abren Gmail, en celular la app de correo
+  initMailLinks();
 });
+
+/* ==========================================================================
+   12. ENLACES DE CORREO
+   En muchos computadores un enlace "mailto:" no hace nada si no hay un
+   programa de correo configurado. Por eso, en computador se abre un
+   mensaje nuevo en Gmail (en otra pestaña). En celulares y tabletas se
+   deja el "mailto:", que abre la aplicación de correo del teléfono.
+   ========================================================================== */
+function initMailLinks() {
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (isTouchDevice) return;
+
+  document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+    link.addEventListener('click', (event) => {
+      const address = link.getAttribute('href').replace('mailto:', '').split('?')[0];
+      const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address);
+      const win = window.open(gmailUrl, '_blank', 'noopener');
+      // Si el navegador bloquea la pestaña nueva, se usa el enlace normal
+      if (win !== null) event.preventDefault();
+    });
+  });
+}
+
+/* ==========================================================================
+   11. FRANJA DE LOGOS
+   Pausa la animación mientras la franja no se ve, para no gastar
+   procesador ni batería en el celular.
+   ========================================================================== */
+function initLogoMarquee() {
+  const marquee = document.querySelector('.logo-marquee');
+  if (!marquee || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      marquee.classList.toggle('is-offscreen', !entry.isIntersecting);
+    });
+  });
+  observer.observe(marquee);
+}
 
 /* ==========================================================================
    10. VIDEOS EN GALERÍAS
@@ -114,7 +159,7 @@ function initHeaderScroll() {
     } else {
       header.classList.remove('scrolled');
     }
-  });
+  }, { passive: true });
 }
 
 /* ==========================================================================
@@ -413,7 +458,7 @@ function initScrollTop() {
     } else {
       scrollBtn.classList.remove('visible');
     }
-  });
+  }, { passive: true });
 
   scrollBtn.addEventListener('click', () => {
     window.scrollTo({
