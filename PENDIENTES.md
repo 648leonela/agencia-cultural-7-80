@@ -4,17 +4,12 @@ Lista de lo que falta por hacer o confirmar. Al completar un punto, márcalo con
 
 ## Datos que hay que confirmar o reemplazar
 
-- [ ] **Teléfono de contacto.** En la sección Contacto del inicio (`index.html`) aparece
-  "+1 (800) 456-7890 / +54 9 11 2345-6789", que parece un número de ejemplo de la plantilla.
-  Reemplazarlo por el teléfono real de la Agencia.
-- [ ] **Enlace de Facebook.** En el pie de página de las 5 páginas, los botones de Facebook
-  llevan a Instagram (`https://www.instagram.com/acsieteochenta/`). Poner el enlace real de Facebook.
-- [ ] **Descripción para Google del inicio.** La etiqueta `<meta name="description">` de
-  `index.html` habla de "salud integral y bienestar", que no corresponde a la Agencia.
-  Escribir una descripción sobre arte, cultura y comunidad.
-- [ ] **Enlaces de Transparencia.** En el pie de página, "Estatutos", "Informes de gestión",
-  "Estados financieros", "Política de salvaguarda", "Política PEAS" y "Tratamiento de datos
-  personales" tienen `href="#"` y no llevan a ningún lado. Subir los documentos y enlazarlos.
+- [x] **Teléfono de contacto.** Ya muestra el número real: +57 321 751 0352.
+- [x] **Enlace de Facebook.** Los botones de Facebook ya llevan a https://www.facebook.com/acsieteochenta.
+- [x] **Descripción para Google del inicio.** Ya describe el trabajo de la Agencia en arte, cultura y comunidad.
+- [x] **Enlaces de Transparencia.** Los 6 documentos del pie de página (Estatutos, Informe de
+  gestión, Estados financieros, Política de salvaguarda, Política PEAS y Tratamiento de datos
+  personales) ya enlazan a sus archivos públicos en Google Drive y se abren en una pestaña nueva.
 - [ ] **Logos de aliados de Refugios Culturales.** `refugios-culturales.html` busca 8 logos en
   `img/aliados/` que no existen (la página los oculta, pero el navegador los pide igual).
   Subir los logos con esos nombres o quitar las imágenes del código.
@@ -28,8 +23,7 @@ Lista de lo que falta por hacer o confirmar. Al completar un punto, márcalo con
   solo cuenta Casa Tricolor y Refugios Culturales. Falta el texto de esta iniciativa.
 - [ ] **Video para Arte, Cultura y Protección.** Las galerías de Casa Tricolor y Refugios tienen
   video de YouTube; la de Arte, Cultura y Protección todavía no.
-- [ ] **Foto para la tarjeta de Casa Tricolor en el inicio.** Las tarjetas de los otros dos
-  programas tienen foto; la de Casa Tricolor sigue con fondo azul e ícono.
+- [x] **Foto para la tarjeta de Casa Tricolor en el inicio.** Ya tiene la foto de los niños con los cuatros.
 - [ ] **Texto repetido en Casa Tricolor.** La etiqueta del encabezado ("Formación artística e
   integración comunitaria") y el subtítulo ("Infancias, formación artística e integración
   comunitaria") dicen casi lo mismo. Cambiar uno de los dos.
@@ -50,8 +44,8 @@ Lista de lo que falta por hacer o confirmar. Al completar un punto, márcalo con
 - [ ] **Medir la velocidad en un celular real** (por ejemplo con PageSpeed Insights) una vez
   publicado el sitio.
 - [ ] **Cambiar la versión de estilos al hacer cambios grandes.** Las páginas cargan
-  `css/style.css?v=2.1` y `js/main.js?v=2.1`. Al modificar esos archivos, subir el número
-  (por ejemplo `v=2.2`) en las 5 páginas para que los visitantes no vean la versión guardada.
+  `css/style.css?v=2.2` y `js/main.js?v=2.2`. Al modificar esos archivos, subir el número
+  (por ejemplo `v=2.3`) en las 6 páginas para que los visitantes no vean la versión guardada.
 
 ## Cómo están organizadas las imágenes
 

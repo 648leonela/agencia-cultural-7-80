@@ -6,19 +6,35 @@ comunidades de Barranquilla y su área metropolitana.
 
 Es un sitio estático: HTML, CSS y JavaScript, sin dependencias ni proceso de compilación.
 
+**Sitio publicado:** <https://648leonela.github.io/agencia-cultural-780/> (GitHub Pages; se actualiza
+solo unos minutos después de cada push a `main`).
+
 ## Páginas
 
 | Archivo | Contenido |
 |---|---|
 | `index.html` | Inicio: presentación, Quiénes somos, Lo que hacemos, Programas, Participación, Testimonios y Contacto |
+| `quienes-somos.html` | Quiénes somos: presentación de la Corporación, forma de trabajo, video, misión y visión |
 | `nuestra-historia.html` | Historia de las iniciativas Casa Tricolor y Refugios Culturales |
 | `casa-tricolor.html` | Programa Casa Tricolor: Escuelita Comunitaria de Arte y Cultura |
 | `refugios-culturales.html` | Programa Refugios Culturales |
 | `arte-cultura-proteccion.html` | Programa Arte, Cultura y Protección: por una niñez y juventud libre de violencia |
 
 Las tres páginas de programas incluyen una **Galería de Fotos** con enlace al álbum completo
-en Flickr. Casa Tricolor y Refugios Culturales tienen además un video de YouTube que se carga
-solo cuando la persona le da clic.
+en Flickr. Casa Tricolor, Refugios Culturales y Quiénes somos tienen además un video de YouTube
+que se carga solo cuando la persona le da clic. En el inicio, la sección "Lo importante sucede
+cuando nos encontramos" tiene su propia galería de fotos.
+
+## Datos de contacto y documentos
+
+- **Teléfono:** +57 321 751 0352 (en la sección Contacto del inicio).
+- **Correo:** contacto@acsieteochenta.com
+- **Redes:** Instagram, Facebook (<https://www.facebook.com/acsieteochenta>), LinkedIn, YouTube
+  y canal de WhatsApp, en el pie de página.
+- **Transparencia:** los enlaces del pie de página (Estatutos, Informe de gestión, Estados
+  financieros, Política de salvaguarda, Política PEAS y Tratamiento de datos personales) abren
+  los documentos públicos en Google Drive. Para cambiar un documento, reemplaza su enlace en las
+  6 páginas.
 
 ## Estructura del proyecto
 
@@ -27,7 +43,7 @@ solo cuando la persona le da clic.
 ├── css/style.css                            Todos los estilos
 ├── js/main.js                               Menú, contadores, formulario, videos, etc.
 ├── img/                                     Imágenes para computador
-│   ├── galeria/                             Fotos de las galerías de cada programa
+│   ├── galeria/                             Fotos de las galerías (programas, inicio, Quiénes somos)
 │   └── movil/                               Versiones para celular (ver abajo)
 ├── google-apps-script/                      Script que guarda los mensajes del formulario
 ├── PENDIENTES.md                            Lista de tareas por hacer
@@ -81,8 +97,8 @@ sigue la guía de [google-apps-script/LEEME.md](google-apps-script/LEEME.md).
 
 ## Al modificar estilos o JavaScript
 
-Las páginas cargan `css/style.css?v=2.1` y `js/main.js?v=2.1`. Después de cambios importantes,
-sube el número de versión (por ejemplo a `v=2.2`) en las 5 páginas, para que los navegadores
+Las páginas cargan `css/style.css?v=2.2` y `js/main.js?v=2.2`. Después de cambios importantes,
+sube el número de versión (por ejemplo a `v=2.3`) en las 6 páginas, para que los navegadores
 de los visitantes no sigan usando la copia anterior.
 
 ## Pendientes
