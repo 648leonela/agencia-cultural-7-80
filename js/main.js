@@ -130,6 +130,10 @@ function initScrollSpy() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const id = entry.target.getAttribute('id');
+        // Solo cambia el enlace activo si la sección está en el menú
+        // (así no se pierde el resaltado en páginas como Quiénes somos o los programas).
+        const hasLink = [...navLinks].some(link => link.getAttribute('href') === `#${id}`);
+        if (!hasLink) return;
         navLinks.forEach(link => {
           if (link.getAttribute('href') === `#${id}`) {
             link.classList.add('active');
