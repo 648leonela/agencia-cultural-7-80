@@ -10,9 +10,11 @@ Lista de lo que falta por hacer o confirmar. Al completar un punto, márcalo con
 - [x] **Enlaces de Transparencia.** Los 6 documentos del pie de página (Estatutos, Informe de
   gestión, Estados financieros, Política de salvaguarda, Política PEAS y Tratamiento de datos
   personales) ya enlazan a sus archivos públicos en Google Drive y se abren en una pestaña nueva.
-- [ ] **Logos de aliados de Refugios Culturales.** `refugios-culturales.html` busca 8 logos en
-  `img/aliados/` que no existen (la página los oculta, pero el navegador los pide igual).
-  Subir los logos con esos nombres o quitar las imágenes del código.
+- [ ] **Logos de aliados de Refugios Culturales.** Ya tienen logo Machis Entrelazadas, Sueños de
+  Amor, El Pozo de la Felicidad e Intégrate. Faltan 4, que hoy se muestran solo con su nombre:
+  Mujeres Empoderadas del Golfo, Corporación Sembrando Saberes para la Paz, Colectivo Juventud
+  Positiva y Alcaldía de Soledad. Al recibirlos, guardarlos en `img/aliados/` (formato WebP) y
+  agregarlos también a la franja de Aliados del inicio.
 - [ ] **Frases nuevas de "Nuestra historia".** Revisar y aprobar los textos emotivos que se
   agregaron: "Una historia escrita a muchas manos", el manifiesto ("Detrás de cada cifra…"),
   la frase sobre la foto ("Cada dibujo, cada canción…") y el agradecimiento final.
@@ -44,8 +46,8 @@ Lista de lo que falta por hacer o confirmar. Al completar un punto, márcalo con
 - [ ] **Medir la velocidad en un celular real** (por ejemplo con PageSpeed Insights) una vez
   publicado el sitio.
 - [ ] **Cambiar la versión de estilos al hacer cambios grandes.** Las páginas cargan
-  `css/style.css?v=2.2` y `js/main.js?v=2.2`. Al modificar esos archivos, subir el número
-  (por ejemplo `v=2.3`) en las 6 páginas para que los visitantes no vean la versión guardada.
+  `css/style.css?v=2.3` y `js/main.js?v=2.3`. Al modificar esos archivos, subir el número
+  (por ejemplo `v=2.4`) en las 6 páginas para que los visitantes no vean la versión guardada.
 
 ## Cómo están organizadas las imágenes
 

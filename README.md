@@ -23,12 +23,20 @@ solo unos minutos después de cada push a `main`).
 Las tres páginas de programas incluyen una **Galería de Fotos** con enlace al álbum completo
 en Flickr. Casa Tricolor, Refugios Culturales y Quiénes somos tienen además un video de YouTube
 que se carga solo cuando la persona le da clic. En el inicio, la sección "Lo importante sucede
-cuando nos encontramos" tiene su propia galería de fotos.
+cuando nos encontramos" tiene su propia galería de fotos. Después de los testimonios está la
+sección **Nuestros aliados** (trabajo articulado), con los 24 logos de las organizaciones aliadas
+en una franja que se mueve sola. La franja se detiene al pasar el mouse, solo se anima cuando está
+en pantalla y queda quieta para quienes tienen desactivadas las animaciones. Los logos están en
+`img/aliados/`, en el orden en que la Agencia los entregó.
 
 ## Datos de contacto y documentos
 
-- **Teléfono:** +57 321 751 0352 (en la sección Contacto del inicio).
-- **Correo:** contacto@acsieteochenta.com
+- **WhatsApp:** los botones **"¡Contáctanos!"** abren un chat con +57 321 751 0352 con un mensaje
+  ya escrito ("Hola, quiero más información sobre la Agencia Cultural 7-80.").
+- **Teléfono:** +57 321 751 0352, en la sección Contacto del inicio. En celular se puede tocar
+  para llamar.
+- **Correo:** contacto@acsieteochenta.com. Al hacer clic, en computador se abre un mensaje nuevo
+  en Gmail y en celular la aplicación de correo del teléfono.
 - **Redes:** Instagram, Facebook (<https://www.facebook.com/acsieteochenta>), LinkedIn, YouTube
   y canal de WhatsApp, en el pie de página.
 - **Transparencia:** los enlaces del pie de página (Estatutos, Informe de gestión, Estados
@@ -58,6 +66,16 @@ Los videos de YouTube pueden mostrar un error al abrir las páginas así. Para p
 usa un servidor local, por ejemplo la extensión **Live Server** de Visual Studio Code
 (clic derecho en `index.html` > *Open with Live Server*). En el sitio publicado se
 reproducen normalmente.
+
+## Rendimiento
+
+El sitio está pensado para cargar rápido en celulares con señal débil:
+
+- Las fotos están comprimidas en WebP y tienen versión para celular (ver abajo).
+- Las fotos que no se ven al abrir la página se cargan solo cuando la persona baja hasta ellas.
+- Los videos de YouTube se cargan solo al hacer clic.
+- No se usan efectos de desenfoque (`backdrop-filter`) en elementos grandes ni fijos, porque
+  hacen lento el scroll en celulares. Evita agregarlos.
 
 ## Imágenes: versión para computador y para celular
 
@@ -97,8 +115,8 @@ sigue la guía de [google-apps-script/LEEME.md](google-apps-script/LEEME.md).
 
 ## Al modificar estilos o JavaScript
 
-Las páginas cargan `css/style.css?v=2.2` y `js/main.js?v=2.2`. Después de cambios importantes,
-sube el número de versión (por ejemplo a `v=2.3`) en las 6 páginas, para que los navegadores
+Las páginas cargan `css/style.css?v=2.3` y `js/main.js?v=2.3`. Después de cambios importantes,
+sube el número de versión (por ejemplo a `v=2.4`) en las 6 páginas, para que los navegadores
 de los visitantes no sigan usando la copia anterior.
 
 ## Pendientes
