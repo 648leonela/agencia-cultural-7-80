@@ -238,8 +238,8 @@ button {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
+  /* Fondo blanco sólido: el desenfoque (backdrop-filter) hacía lento el scroll en celulares */
+  background-color: #ffffff;
   border-bottom: 1px solid var(--border);
   transition: var(--transition);
 }
@@ -485,7 +485,6 @@ button {
 /* Tarjeta interactiva del Hero */
 .hero-card {
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: var(--radius-lg);
   padding: 2rem;
@@ -4475,4 +4474,165 @@ picture {
 
 .contact-card a:hover {
   color: var(--primary);
+}
+
+/* ==========================================================================
+   ALIADOS: franja de logos en movimiento continuo (inicio)
+   ========================================================================== */
+.allies-section {
+  overflow: hidden;
+}
+
+.logo-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 0.5rem 0 1rem;
+}
+
+/* Bordes que se desvanecen a los lados (dos degradados fijos, más livianos que una máscara) */
+.logo-marquee::before,
+.logo-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 8%;
+  pointer-events: none;
+}
+
+.logo-marquee::before {
+  left: 0;
+  background: linear-gradient(to right, #ffffff, rgb(255 255 255 / 0));
+}
+
+.logo-marquee::after {
+  right: 0;
+  background: linear-gradient(to left, #ffffff, rgb(255 255 255 / 0));
+}
+
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 70s linear infinite;
+  will-change: transform;
+}
+
+/* Fuera de la pantalla no se anima (ahorra batería y procesador) */
+.logo-marquee.is-offscreen .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Se detiene al pasar el mouse o al navegar con el teclado */
+.logo-marquee:hover .logo-marquee-track,
+.logo-marquee:focus-within .logo-marquee-track {
+  animation-play-state: paused;
+}
+
+.logo-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0 0.625rem;
+  list-style: none;
+}
+
+.logo-marquee-item {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 190px;
+  height: 110px;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.3s ease;
+}
+
+.logo-marquee-item:hover {
+  border-color: var(--secondary);
+}
+
+.logo-marquee-item img {
+  width: auto;
+  height: auto;
+  max-width: 150px;
+  max-height: 76px;
+  object-fit: contain;
+}
+
+@keyframes logo-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 600px) {
+  .logo-marquee-track {
+    animation-duration: 55s;
+  }
+
+  .logo-marquee-item {
+    width: 150px;
+    height: 90px;
+    padding: 0.75rem 1rem;
+  }
+
+  .logo-marquee-item img {
+    max-width: 118px;
+    max-height: 62px;
+  }
+}
+
+/* Si la persona prefiere menos movimiento: logos quietos en varias filas */
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee::before,
+  .logo-marquee::after {
+    display: none;
+  }
+
+  .logo-marquee-track {
+    width: auto;
+    animation: none;
+  }
+
+  .logo-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .logo-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Textos de la sección Aliados */
+.allies-lead {
+  max-width: 720px;
+  margin: 0 auto 0.75rem;
+  color: var(--primary);
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.allies-note {
+  max-width: 640px;
+  margin: 1rem auto 0;
+  color: var(--dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Testimonios: la línea sobre el nombre queda a la misma altura en ambas tarjetas */
+.testimonial-card .author-info {
+  align-items: flex-start;
+  min-height: 92px;
+}
+
+/* Aliados: la frase final en una sola línea en computador */
+.allies-note {
+  max-width: 820px;
 }
