@@ -40,3 +40,16 @@ Para recibir un email con cada mensaje, agrega dentro de `doPost`, después de `
 MailApp.sendEmail('contacto@acsieteochenta.com', 'Nuevo mensaje web: ' + p.motivo,
   p.nombre + ' (' + p.correo + ')\n\n' + p.mensaje);
 ```
+
+## Actualizar el documento de Noticias sin cambiar el código
+
+`Codigo.gs` también incluye la función `doGet`, que lee una pestaña llamada **Noticias** en la misma hoja de cálculo para actualizar el documento mostrado en `noticias.html` sin tocar el código del sitio.
+
+1. Pega el contenido actualizado de `Codigo.gs` en **Extensiones > Apps Script** y publícalo como **Nueva versión** (ver sección *Si cambias el script después*).
+2. La primera vez que alguien visite `noticias.html`, se creará automáticamente la pestaña **Noticias** con las columnas:
+   `Título | Descripción | Enlace | Etiqueta | Actualizado`
+   (o puedes crearla manualmente con ese nombre exacto).
+3. Para cambiar el documento en cualquier momento:
+   - **Si sigues usando el mismo diseño de Canva:** edita el diseño en Canva y el enlace `https://canva.link/v0berjn0cilr4lr` se actualizará solo.
+   - **Si quieres poner otro enlace (otro Canva, un PDF de Google Drive, etc.):** cambia el texto o el enlace en la fila 2 de la pestaña **Noticias** (o agrega una fila nueva al final para conservar el historial; la web siempre muestra la última fila con enlace).
+   - **Sugerencia para vista previa incrustada:** si pegas el enlace completo de Canva (`https://www.canva.com/design/.../view`) o de un archivo público de Google Drive (`https://drive.google.com/file/d/.../view`), además del botón se mostrará una vista previa dentro de la misma página.

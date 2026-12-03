@@ -48,7 +48,137 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 12. Enlaces de correo: en computador abren Gmail, en celular la app de correo
   initMailLinks();
+
+  // 13. Filtros de categorías en Noticias
+  initNewsFilters();
+
+  // 14. Documento dinámico de Noticias (desde Google Sheets)
+  initNewsDocument();
 });
+
+/* ==========================================================================
+   13. FILTROS DE NOTICIAS
+   Filtra las tarjetas de noticias por categoría en noticias.html.
+   ========================================================================== */
+function initNewsFilters() {
+  const buttons = document.querySelectorAll('.news-filter-btn');
+  const cards = document.querySelectorAll('.news-card[data-category]');
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      buttons.forEach((item) => {
+        const isCurrent = item === btn;
+        item.classList.toggle('active', isCurrent);
+        item.setAttribute('aria-pressed', String(isCurrent));
+      });
+
+      cards.forEach((card) => {
+        const matches = filter === 'all' || card.dataset.category === filter;
+        card.hidden = !matches;
+      });
+    });
+  });
+}
+
+/* ==========================================================================
+   14. DOCUMENTO DINÁMICO EN NOTICIAS
+   Permite actualizar el documento (enlace, título, descripción y etiqueta)
+   desde la pestaña "Noticias" de Google Sheets sin modificar el código.
+   ========================================================================== */
+function isSafeHttpUrl(value) {
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function getDocumentEmbedUrl(rawUrl) {
+  if (!isSafeHttpUrl(rawUrl)) return null;
+  try {
+    const url = new URL(rawUrl);
+    if (url.hostname.endsWith('canva.com')) {
+      const match = url.pathname.match(/^(\/design\/[^/]+\/[^/]+)/);
+      if (match) return `https://www.canva.com${match[1]}/view?embed`;
+    }
+    if (url.hostname === 'drive.google.com') {
+      const match = url.pathname.match(/\/file\/d\/([^/]+)/);
+      if (match) return `https://drive.google.com/file/d/${match[1]}/preview`;
+    }
+    if (url.pathname.toLowerCase().endsWith('.pdf')) {
+      return url.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function renderDocumentEmbed(embedBox, url, title) {
+  if (!embedBox) return;
+  const embedUrl = getDocumentEmbedUrl(url);
+  if (!embedUrl) {
+    embedBox.hidden = true;
+    embedBox.replaceChildren();
+    return;
+  }
+
+  const currentIframe = embedBox.querySelector('iframe');
+  if (currentIframe && currentIframe.src === embedUrl) {
+    embedBox.hidden = false;
+    return;
+  }
+
+  const iframe = document.createElement('iframe');
+  iframe.src = embedUrl;
+  iframe.title = title || 'Vista previa del documento de Noticias';
+  iframe.loading = 'lazy';
+  iframe.allowFullscreen = true;
+  embedBox.replaceChildren(iframe);
+  embedBox.hidden = false;
+}
+
+function initNewsDocument() {
+  const card = document.getElementById('newsDocumentCard');
+  if (!card) return;
+
+  const titleEl = document.getElementById('newsDocTitle');
+  const descEl = document.getElementById('newsDocDescription');
+  const labelEl = document.getElementById('newsDocLabel');
+  const updatedEl = document.getElementById('newsDocUpdated');
+  const linkEl = document.getElementById('newsDocLink');
+  const embedBox = document.getElementById('newsDocEmbed');
+
+  if (linkEl) {
+    renderDocumentEmbed(embedBox, linkEl.getAttribute('href'), titleEl?.textContent);
+  }
+
+  if (!GOOGLE_SHEET_URL || !isSafeHttpUrl(GOOGLE_SHEET_URL)) return;
+
+  const endpoint = `${GOOGLE_SHEET_URL}?tipo=noticias`;
+  fetch(endpoint, { cache: 'no-store' })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data || data.result !== 'success') return;
+
+      if (titleEl && data.title) titleEl.textContent = data.title;
+      if (descEl && data.description) descEl.textContent = data.description;
+      if (labelEl && data.label) labelEl.textContent = data.label;
+      if (updatedEl && data.updated) updatedEl.textContent = data.updated;
+
+      if (linkEl && data.url && isSafeHttpUrl(data.url)) {
+        linkEl.setAttribute('href', data.url);
+        renderDocumentEmbed(embedBox, data.url, data.title || titleEl?.textContent);
+      }
+    })
+    .catch(() => {
+      // Mantiene el enlace predeterminado si aún no está configurado doGet o sin conexión
+    });
+}
 
 /* ==========================================================================
    12. ENLACES DE CORREO

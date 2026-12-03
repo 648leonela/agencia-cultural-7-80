@@ -19,6 +19,7 @@ solo unos minutos después de cada push a `main`).
 | `casa-tricolor.html` | Programa Casa Tricolor: Escuelita Comunitaria de Arte y Cultura |
 | `refugios-culturales.html` | Programa Refugios Culturales |
 | `arte-cultura-proteccion.html` | Programa Arte, Cultura y Protección: por una niñez y juventud libre de violencia |
+| `noticias.html` | Noticias y actualidad: boletín informativo, destacados, novedades por categoría y canales de difusión |
 
 Las tres páginas de programas incluyen una **Galería de Fotos** con enlace al álbum completo
 en Flickr. Casa Tricolor, Refugios Culturales y Quiénes somos tienen además un video de YouTube
@@ -42,7 +43,7 @@ en pantalla y queda quieta para quienes tienen desactivadas las animaciones. Los
 - **Transparencia:** los enlaces del pie de página (Estatutos, Informe de gestión, Estados
   financieros, Política de salvaguarda, Política PEAS y Tratamiento de datos personales) abren
   los documentos públicos en Google Drive. Para cambiar un documento, reemplaza su enlace en las
-  6 páginas.
+  7 páginas.
 
 ## Estructura del proyecto
 
@@ -115,8 +116,8 @@ sigue la guía de [google-apps-script/LEEME.md](google-apps-script/LEEME.md).
 
 ## Al modificar estilos o JavaScript
 
-Las páginas cargan `css/style.css?v=2.3` y `js/main.js?v=2.3`. Después de cambios importantes,
-sube el número de versión (por ejemplo a `v=2.4`) en las 6 páginas, para que los navegadores
+Las páginas cargan `css/style.css?v=2.4` y `js/main.js?v=2.4`. Después de cambios importantes,
+sube el número de versión (por ejemplo a `v=2.5`) en las 7 páginas, para que los navegadores
 de los visitantes no sigan usando la copia anterior.
 
 ## Pendientes

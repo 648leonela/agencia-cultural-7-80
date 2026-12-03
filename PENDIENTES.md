@@ -46,8 +46,8 @@ Lista de lo que falta por hacer o confirmar. Al completar un punto, márcalo con
 - [ ] **Medir la velocidad en un celular real** (por ejemplo con PageSpeed Insights) una vez
   publicado el sitio.
 - [ ] **Cambiar la versión de estilos al hacer cambios grandes.** Las páginas cargan
-  `css/style.css?v=2.3` y `js/main.js?v=2.3`. Al modificar esos archivos, subir el número
-  (por ejemplo `v=2.4`) en las 6 páginas para que los visitantes no vean la versión guardada.
+  `css/style.css?v=2.4` y `js/main.js?v=2.4`. Al modificar esos archivos, subir el número
+  (por ejemplo `v=2.5`) en las 7 páginas para que los visitantes no vean la versión guardada.
 
 ## Cómo están organizadas las imágenes
 
