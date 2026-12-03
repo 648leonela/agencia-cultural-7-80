@@ -4570,6 +4570,41 @@ picture {
   object-fit: contain;
 }
 
+/* Flechas para navegar manualmente entre aliados */
+.logo-marquee-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgb(0 41 107 / 0.14);
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.logo-marquee-arrow:hover,
+.logo-marquee-arrow:focus-visible {
+  background: #ffffff;
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.logo-marquee-arrow--prev {
+  left: 14px;
+}
+
+.logo-marquee-arrow--next {
+  right: 14px;
+}
+
 @keyframes logo-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -4611,6 +4646,10 @@ picture {
   }
 
   .logo-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .logo-marquee-arrow {
     display: none;
   }
 }

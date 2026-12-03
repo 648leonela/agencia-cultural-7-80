@@ -209,14 +209,44 @@ function initMailLinks() {
    ========================================================================== */
 function initLogoMarquee() {
   const marquee = document.querySelector('.logo-marquee');
-  if (!marquee || !('IntersectionObserver' in window)) return;
+  if (!marquee) return;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      marquee.classList.toggle('is-offscreen', !entry.isIntersecting);
+  const track = marquee.querySelector('.logo-marquee-track');
+  if (track && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        marquee.classList.toggle('is-offscreen', !entry.isIntersecting);
+      });
     });
+    observer.observe(marquee);
+  }
+
+  marquee.querySelectorAll('.logo-marquee-arrow').forEach(button => {
+    button.addEventListener('click', () => scrollLogoMarquee(button.dataset.direction));
   });
-  observer.observe(marquee);
+}
+
+function scrollLogoMarquee(direction) {
+  const track = document.querySelector('.logo-marquee-track');
+  const group = track && track.querySelector('.logo-marquee-group');
+  if (!track || !group) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const amount = group.offsetWidth;
+  const currentX = new DOMMatrixReadOnly(window.getComputedStyle(track).transform).m41;
+  const targetX = direction === 'next' ? currentX - amount : currentX + amount;
+
+  track.style.animation = 'none';
+  track.style.transition = 'transform 0.6s ease';
+  track.style.transform = `translateX(${targetX}px)`;
+
+  const onTransitionEnd = (event) => {
+    if (event.propertyName !== 'transform') return;
+    track.style.transition = '';
+    track.style.transform = '';
+    track.style.animation = '';
+  };
+  track.addEventListener('transitionend', onTransitionEnd);
 }
 
 /* ==========================================================================
