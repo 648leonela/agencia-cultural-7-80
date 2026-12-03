@@ -114,6 +114,21 @@ Los mensajes del formulario se guardan en una hoja de Google Sheets mediante Goo
 La URL ya está configurada en `js/main.js` (`GOOGLE_SHEET_URL`). Para crear o cambiar la hoja,
 sigue la guía de [google-apps-script/LEEME.md](google-apps-script/LEEME.md).
 
+## Noticias
+
+La página `noticias.html` muestra la actualidad de la Agencia: el boletín informativo, una
+noticia destacada y novedades por categoría.
+
+- El **documento del boletín informativo** se obtiene dinámicamente desde la pestaña **Noticias**
+  del Google Sheets (endpoint `doGet` en `google-apps-script/Codigo.gs`). Si la hoja aún no tiene
+  datos, se muestra el documento por defecto.
+- El documento trae título, descripción, enlace, etiqueta y fecha de actualización. El enlace se
+  abre en una pestaña nueva y la vista previa se embebe cuando el enlace lo permite.
+- Debajo está la **noticia destacada** y los **filtros por categoría** (programas, comunidad,
+  medios) que muestran u ocultan las tarjetas de noticias.
+- Para actualizar el boletín sin tocar el código del sitio, sigue la guía de
+  [google-apps-script/LEEME.md](google-apps-script/LEEME.md).
+
 ## Al modificar estilos o JavaScript
 
 Las páginas cargan `css/style.css?v=2.4` y `js/main.js?v=2.4`. Después de cambios importantes,
