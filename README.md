@@ -6,7 +6,7 @@ comunidades de Barranquilla y su área metropolitana.
 
 Es un sitio estático: HTML, CSS y JavaScript, sin dependencias ni proceso de compilación.
 
-**Sitio publicado:** <https://648leonela.github.io/agencia-cultural-780/> (GitHub Pages; se actualiza
+**Sitio publicado:** <https://648leonela.github.io/agencia-cultural-7-80/> (GitHub Pages; se actualiza
 solo unos minutos después de cada push a `main`).
 
 ## Páginas
